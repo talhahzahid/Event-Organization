@@ -8,8 +8,11 @@ const sequelize = new Sequelize(
   {
     dialect: "postgres",
     host: process.env.HOST,
-    // port: process.env.PORT,
-  },
+    port: process.env.PORT || 5432,
+    // logging: false,
+  }
 );
+
+console.log(process.env.DATABASE, "erer");
 
 export default sequelize;
