@@ -31,7 +31,7 @@ export const loginUser = async (req, res) => {
       message: "Login Successfully",
       data: {
         token: result?.token,
-        data: result?.user,
+        user: result?.user,
       },
     });
   } catch (error) {

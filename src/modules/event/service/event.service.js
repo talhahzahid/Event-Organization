@@ -54,12 +54,10 @@ export const createEventService = async (eventData, transaction = null) => {
 };
 
 export const getEventService = async (eventData) => {
-  console.log(eventData)
   const page = Number(eventData?.page);
   const limit = Number(eventData?.limit) || 10;
   const offset = (page - 1) * limit;
   const getAllEvent = await Event.findAndCountAll({
-    
       limit,
       offset,
       order: [["createdAt", "DESC"]],
